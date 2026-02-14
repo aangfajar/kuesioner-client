@@ -52,11 +52,11 @@ const RegisterModal = ({ closeModal }) => {
 
     try {
       // ... proses pendaftaran dan login otomatis kamu sebelumnya ...
-      await axios.post("http://localhost:5000/api/auth/register", {
+      await axios.post("https://kuesioner-server-production.up.railway.app/api/auth/register", {
         email,
         password,
       });
-      const res = await axios.post("http://localhost:5000/api/auth/login", {
+      const res = await axios.post("https://kuesioner-server-production.up.railway.app/api/auth/login", {
         email,
         password,
       });
