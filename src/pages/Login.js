@@ -19,7 +19,7 @@ const Login = () => {
 
     try {
       const res = await axios.post(
-        "https://kuesioner-server-production.up.railway.app/api/auth/login",
+        "https://kuesioner-server.vercel.app/api/auth/login",
         { email, password },
       );
       localStorage.setItem("token", res.data.token);
@@ -31,10 +31,10 @@ const Login = () => {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#000000] text-[#e8eaed] font-sans">
-      <div className="flex-1 flex flex-col justify-center px-8 max-w-md mx-auto w-full">
+      <div className="flex flex-col justify-center flex-1 w-full max-w-md px-8 mx-auto">
         {/* Header Nama Website */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent mb-2">
+        <div className="mb-12 text-center">
+          <h1 className="mb-2 text-4xl font-bold text-transparent bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text">
             KuesionerKu
           </h1>
           <p className="text-[#9aa0a6] text-sm">
@@ -75,11 +75,11 @@ const Login = () => {
             </p>
           )}
 
-          <div className="flex justify-between items-center pt-4">
+          <div className="flex items-center justify-between pt-4">
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-blue-400 font-semibold text-sm hover:underline"
+              className="text-sm font-semibold text-blue-400 hover:underline"
             >
               Buat akun
             </button>
@@ -93,9 +93,9 @@ const Login = () => {
         </form>
 
         <div className="mt-12">
-          <div className="relative flex py-5 items-center">
+          <div className="relative flex items-center py-5">
             <div className="flex-grow border-t border-[#3c4043]"></div>
-            <span className="flex-shrink mx-4 text-gray-500 text-xs uppercase">
+            <span className="flex-shrink mx-4 text-xs text-gray-500 uppercase">
               Atau
             </span>
             <div className="flex-grow border-t border-[#3c4043]"></div>
@@ -108,9 +108,9 @@ const Login = () => {
             <img
               src="/images/google.png"
               alt="google"
-              className="w-6 h-6 object-contain"
+              className="object-contain w-6 h-6"
             />
-            <span className="text-gray-900 font-semibold text-sm">
+            <span className="text-sm font-semibold text-gray-900">
               Daftar dengan Akun Google
             </span>
           </button>

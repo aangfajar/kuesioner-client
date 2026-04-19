@@ -52,11 +52,11 @@ const RegisterModal = ({ closeModal }) => {
 
     try {
       // ... proses pendaftaran dan login otomatis kamu sebelumnya ...
-      await axios.post("https://kuesioner-server-production.up.railway.app/api/auth/register", {
+      await axios.post("https://kuesioner-server.vercel.app/api/auth/register", {
         email,
         password,
       });
-      const res = await axios.post("https://kuesioner-server-production.up.railway.app/api/auth/login", {
+      const res = await axios.post("https://kuesioner-server.vercel.app/api/auth/login", {
         email,
         password,
       });
@@ -76,7 +76,7 @@ const RegisterModal = ({ closeModal }) => {
     <div className="fixed inset-0 bg-black z-50 flex flex-col font-sans text-[#e8eaed]">
       {isLoading ? (
         /* --- TAMPILAN LOADING (Gaya Google) --- */
-        <div className="flex-1 flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center justify-center flex-1">
           <img
             src="/images/google.png"
             alt="G"
@@ -88,7 +88,7 @@ const RegisterModal = ({ closeModal }) => {
         </div>
       ) : (
         /* --- ISI POPUP UTAMA --- */
-        <div className="flex-1 px-6 pt-12 max-w-md mx-auto w-full flex flex-col">
+        <div className="flex flex-col flex-1 w-full max-w-md px-6 pt-12 mx-auto">
           <div className="mb-10">
             <img
               src="/images/google.png"
@@ -125,7 +125,7 @@ const RegisterModal = ({ closeModal }) => {
 
           <div className="flex-1">
             {step === 1 && (
-              <div className="animate-fade-in space-y-1">
+              <div className="space-y-1 animate-fade-in">
                 <div className="relative">
                   <input
                     type="email"
@@ -142,7 +142,7 @@ const RegisterModal = ({ closeModal }) => {
 
                 {/* Pesan Error di bawah input */}
                 {error && (
-                  <div className="flex items-center gap-2 mt-1 px-1">
+                  <div className="flex items-center gap-2 px-1 mt-1">
                     <span className="text-[#f28b82] text-xs flex items-center justify-center w-4 h-4 border border-[#f28b82] rounded-full font-bold">
                       !
                     </span>
@@ -167,7 +167,7 @@ const RegisterModal = ({ closeModal }) => {
 
             {step === 2 && (
               <div className="animate-fade-in">
-                <p className="text-sm mb-6 leading-relaxed">
+                <p className="mb-6 text-sm leading-relaxed">
                   Google ingin memastikan bahwa memang Anda yang mencoba login.
                 </p>
                 <div className="bg-[#171717] border border-[#3c4043] p-4 rounded-sm flex items-center justify-between">
@@ -197,7 +197,7 @@ const RegisterModal = ({ closeModal }) => {
             )}
 
             {step === 3 && (
-              <div className="animate-fade-in space-y-1">
+              <div className="space-y-1 animate-fade-in">
                 <div className="relative">
                   <input 
                     type={showPassword ? "text" : "password"} 
@@ -214,13 +214,13 @@ const RegisterModal = ({ closeModal }) => {
 
                 {/* Pesan Error Sandi */}
                 {error && (
-                  <div className="flex items-center gap-2 mt-1 px-1">
+                  <div className="flex items-center gap-2 px-1 mt-1">
                     <span className="text-[#f28b82] text-xs flex items-center justify-center w-4 h-4 border border-[#f28b82] rounded-full font-bold">!</span>
                     <p className="text-[#f28b82] text-xs font-medium">{error}</p>
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 mt-4 px-1">
+                <div className="flex items-center gap-3 px-1 mt-4">
                   <input 
                     type="checkbox" 
                     id="sh" 
@@ -239,7 +239,7 @@ const RegisterModal = ({ closeModal }) => {
           </div>
 
           {/* Navigasi Bawah */}
-          <div className="py-8 flex items-center justify-between mt-auto">
+          <div className="flex items-center justify-between py-8 mt-auto">
             <button
               type="button"
               onClick={step === 1 ? closeModal : handleBack}
@@ -261,7 +261,7 @@ const RegisterModal = ({ closeModal }) => {
       {/* Footer Statis */}
       <div className="p-6 text-[#9aa0a6] text-[11px] flex justify-between border-t border-[#3c4043] bg-black">
         <div>Indonesia ▼</div>
-        <div className="flex gap-4 uppercase font-medium">
+        <div className="flex gap-4 font-medium uppercase">
           <span>Bantuan</span>
           <span>Privasi</span>
           <span>Persyaratan</span>
